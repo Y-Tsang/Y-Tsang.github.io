@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import theme from '../../config/theme';
+import AdaptiveCueTags from './AdaptiveCueTags';
 
 const KEYWORD_CLASSES = [
   'bg-red-50 text-red-700 border-red-200',
@@ -148,16 +149,24 @@ const ProjectCard = ({ project, highlightAuthor }) => {
             </div>
           )}
 
-          <div className="flex flex-wrap mb-1.5">
-            {project.keywords.map((keyword, index) => (
-              <span
-                key={`${project.id}-${keyword}`}
-                className={`border px-1.5 py-0.5 rounded-full text-xs font-medium mr-1.5 mb-1.5 ${KEYWORD_CLASSES[index % KEYWORD_CLASSES.length]}`}
-              >
-                {keyword}
-              </span>
-            ))}
-          </div>
+          {project.cueTags ? (
+            <AdaptiveCueTags
+              texts={project.keywords}
+              interval={project.cueTagInterval}
+              viewer={project.cueTagViewer}
+            />
+          ) : (
+            <div className="mb-1.5 flex flex-wrap items-center gap-1">
+              {project.keywords.map((keyword, index) => (
+                <span
+                  key={`${project.id}-${keyword}`}
+                  className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-medium ${KEYWORD_CLASSES[index % KEYWORD_CLASSES.length]}`}
+                >
+                  {keyword}
+                </span>
+              ))}
+            </div>
+          )}
 
           <div className="flex flex-wrap gap-3 text-xs">
             {project.links.map((link) => (

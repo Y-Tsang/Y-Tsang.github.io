@@ -38,7 +38,7 @@ export const homeContent = {
   openings: {
     message: (
       <>
-        I am actively seeking <strong>PhD positions (Spring/Fall 2028)</strong> and <strong>visiting opportunities</strong> to work on Human-Computer Interaction (HCI) and Artificial Intelligence (AI). I am also open to collaboration in either formal or informal settings. Please feel free to reach out if you are looking for students or open to collaboration!
+        I am actively seeking <strong>PhD positions (Fall 2028)</strong> and <strong>visiting opportunities</strong> to work on Human-Computer Interaction (HCI) and Artificial Intelligence (AI). I am also open to collaboration in either formal or informal settings. Please feel free to reach out if you are looking for students or open to collaboration!
       </>
     ),
   },
@@ -99,6 +99,10 @@ export const homeContent = {
         label: 'Programme Committee Member',
         items: [
           {
+            label: 'ACM IUI 2027',
+            link: 'https://iui.acm.org/2027/',
+          },
+          {
             label: 'ACM CHI 2026',
             link: 'https://chi2026.acm.org/',
             note: 'Poster-Track Associate Chair',
@@ -116,6 +120,14 @@ export const homeContent = {
       {
         label: 'Reviewer',
         items: [
+          {
+            label: 'ACM CHI 2027',
+            link: 'https://chi2027.acm.org/',
+          },
+          {
+            label: 'ACM IUI 2027',
+            link: 'https://iui.acm.org/2027/',
+          },
           {
             label: 'ACM UIST 2026',
             link: 'https://uist.acm.org/2026/',
@@ -137,6 +149,10 @@ export const homeContent = {
       {
         label: 'Student Volunteer',
         items: [
+          {
+            label: 'ACM UIST 2026',
+            link: 'https://uist.acm.org/2026/',
+          },
           {
             label: 'ACM CSCW 2025',
             link: 'https://cscw.acm.org/2025/',

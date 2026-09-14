@@ -16,41 +16,11 @@ import stockholmPhoto from '../assets/images/photo/Stockholm_Sweden.JPG';
 import tokyoPhoto from '../assets/images/photo/Tokyo_Japan.jpg';
 import yokohamaPhoto from '../assets/images/photo/Yokohama_Japan.jpg';
 
-const gameAccentClasses = [
-  { border: 'border-l-red-500', label: 'text-red-500' },
-  { border: 'border-l-orange-500', label: 'text-orange-500' },
-  { border: 'border-l-yellow-500', label: 'text-yellow-500' },
-  { border: 'border-l-green-500', label: 'text-green-500' },
-  { border: 'border-l-blue-500', label: 'text-blue-500' },
-  { border: 'border-l-purple-500', label: 'text-purple-500' },
-];
-
-const bookAccentClasses = [
-  { border: 'border-l-blue-500', label: 'text-blue-500' },
-  { border: 'border-l-yellow-500', label: 'text-yellow-500' },
-  { border: 'border-l-green-500', label: 'text-green-500' },
-];
-
 const games = [
   {
-    title: 'OPUS: Prism Peak',
-    series: 'SIGONO',
-    link: 'https://www.sigono.com/presskit-opus-prism-peak',
-  },
-  {
-    title: 'OPUS: Echo of Starsong',
-    series: 'SIGONO',
-    link: 'https://www.sigono.com/presskit-opus-echo-of-starsong',
-  },
-  {
-    title: 'OPUS: Rocket of Whispers',
-    series: 'SIGONO',
-    link: 'https://www.sigono.com/opus-rocket-of-whispers-en',
-  },
-  {
-    title: 'OPUS: The Day We Found Earth',
-    series: 'SIGONO',
-    link: 'https://www.sigono.com/opus-the-day-we-found-earth-en',
+    title: 'Clash Royale',
+    series: 'Supercell',
+    link: 'https://clashroyale.com/',
   },
   {
     title: 'Minecraft',
@@ -58,9 +28,9 @@ const games = [
     link: 'https://www.minecraft.net/',
   },
   {
-    title: 'DEEMO',
-    series: 'Rayark',
-    link: 'https://rayark.com/en/games/deemo/',
+    title: 'OPUS',
+    series: 'SIGONO',
+    link: 'https://www.sigono.com/',
   },
 ];
 
@@ -179,30 +149,21 @@ const Showcase = () => {
             I enjoy video games for the way they let me step inside imagined worlds and feel their atmosphere through interaction. Here are a few that have stayed with me.
           </SectionHeader>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {games.map((game, index) => {
-              const accent = gameAccentClasses[index % gameAccentClasses.length];
-
-              return (
+          <ul className="divide-y divide-gray-100 border-y border-gray-100">
+            {games.map((game) => (
+              <li key={game.title}>
                 <a
-                  key={game.title}
                   href={game.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`group flex h-full flex-col rounded-lg border-l-2 bg-white p-5 ring-1 ring-gray-900/5 transition duration-200 hover:ring-gray-900/10 ${accent.border}`}
+                  className="flex items-baseline gap-3 py-3"
                 >
-                  <div
-                    className={`mb-3 text-xs font-medium uppercase tracking-[0.18em] ${accent.label}`}
-                  >
-                    {game.series}
-                  </div>
-                  <h3 className="text-base font-semibold leading-snug text-gray-950 group-hover:text-gray-700">
-                    {game.title}
-                  </h3>
+                  <span className={`text-sm font-medium ${theme.text.heading}`}>{game.title}</span>
+                  <span className={`text-xs ${theme.text.muted}`}>{game.series}</span>
                 </a>
-              );
-            })}
-          </div>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section className="mt-16">
@@ -210,33 +171,21 @@ const Showcase = () => {
             I recommend these books to anyone beginning their journey into HCI, or into research more broadly. In quiet but lasting ways, they changed how I understand the world.
           </SectionHeader>
 
-          <div className="grid gap-4 md:grid-cols-3">
-            {books.map((book, index) => {
-              const accent = bookAccentClasses[index % bookAccentClasses.length];
-
-              return (
+          <ul className="divide-y divide-gray-100 border-y border-gray-100">
+            {books.map((book) => (
+              <li key={book.title}>
                 <a
-                  key={book.title}
                   href={book.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`group block rounded-lg border-l-2 bg-white p-5 ring-1 ring-gray-900/5 transition duration-200 hover:ring-gray-900/10 ${accent.border}`}
+                  className="flex items-baseline gap-3 py-3"
                 >
-                  <div
-                    className={`mb-3 text-xs font-medium uppercase tracking-[0.18em] ${accent.label}`}
-                  >
-                    Book
-                  </div>
-                  <h3 className="text-lg font-semibold tracking-tight text-gray-950 group-hover:text-gray-700">
-                    {book.title}
-                  </h3>
-                  <div className="mt-2 text-sm text-gray-500">
-                    {book.author}
-                  </div>
+                  <span className={`text-sm font-medium ${theme.text.heading}`}>{book.title}</span>
+                  <span className={`text-xs ${theme.text.muted}`}>{book.author}</span>
                 </a>
-              );
-            })}
-          </div>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section className="mt-16">

@@ -2,7 +2,7 @@ import React from 'react';
 
 import theme from '../../config/theme';
 import { homeContent } from '../../data/home';
-import avatar from '../../assets/images/avatar.JPG';
+import avatar from '../../assets/images/avatar.jpg';
 
 const Bio = () => {
   const { bio } = homeContent;
