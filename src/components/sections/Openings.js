@@ -1,19 +1,11 @@
-import React from 'react';
 import theme from '../../config/theme';
-import { homeContent } from '../../data/home';
+import profile from '../../data/profile';
+import { Section } from '../ui';
 
-const Openings = () => {
-  return (
-    <section id="openings">
-      <div className="w-full">
-        <div className="border-y border-gray-100 py-3">
-          <p className={`text-sm leading-7 ${theme.text.body}`}>
-            {homeContent.openings.message}
-          </p>
-        </div>
-      </div>
-    </section>
-  );
-};
+const Openings = () => (
+  <Section>
+    <p className={`border-y border-gray-200 py-4 ${theme.body}`}>{profile.openings}</p>
+  </Section>
+);
 
 export default Openings;

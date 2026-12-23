@@ -1,128 +1,55 @@
-import React, { useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useState } from 'react';
+import { Link, NavLink } from 'react-router-dom';
 import theme from '../../config/theme';
+import profile from '../../data/profile';
+
+const NAV_ITEMS = [
+  { path: '/', label: 'Home' },
+  { path: '/projects', label: 'Projects' },
+  { path: '/vision', label: 'Vision' },
+  { path: '/showcase', label: 'Showcase' },
+];
 
 const Navigation = () => {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const location = useLocation();
+  const [isOpen, setIsOpen] = useState(false);
+  const close = () => setIsOpen(false);
 
-  const navItems = [
-    { path: '/', label: 'Home', icon: '' },
-    { path: '/projects', label: 'Projects', icon: '' },
-    { path: '/vision', label: 'Vision', icon: '' },
-    { path: '/showcase', label: 'Showcase', icon: '' }
-  ];
-
-  const isActivePath = (path) => {
-    if (path === '/' && location.pathname === '/') return true;
-    if (path !== '/' && location.pathname.startsWith(path)) return true;
-    return false;
-  };
-
-  const toggleMobileMenu = () => {
-    setIsMobileMenuOpen(!isMobileMenuOpen);
-  };
-
-  const closeMobileMenu = () => {
-    setIsMobileMenuOpen(false);
-  };
+  const links = NAV_ITEMS.map(({ path, label }) => (
+    <NavLink
+      key={path}
+      to={path}
+      end={path === '/'}
+      onClick={close}
+      className={({ isActive }) => `py-2 text-sm transition-colors ${isActive ? 'font-medium text-gray-900' : 'text-gray-500 hover:text-gray-900'}`}
+    >
+      {label}
+    </NavLink>
+  ));
 
   return (
-    <nav className="bg-white/70 backdrop-blur-md border-b border-gray-100/60 sticky top-0 z-50">
-      <div className={theme.layout.container}>
-        <div className="flex justify-between items-center h-16">
-          <div className="flex-shrink-0">
-            <Link 
-              to="/" 
-              className="text-lg font-semibold tracking-tight text-gray-900 hover:text-blue-800 transition-colors duration-200"
-              onClick={closeMobileMenu}
-            >
-              Yuhan Zeng (Tsang)
-            </Link>
-          </div>
+    <nav className="sticky top-0 z-50 border-b border-gray-200 bg-white/95 backdrop-blur">
+      <div className={theme.container}>
+        <div className="flex h-14 items-center justify-between">
+          <Link to="/" onClick={close} className="font-semibold tracking-tight text-gray-900">
+            {profile.name}
+          </Link>
 
-          <div className="hidden md:block">
-            <div className="ml-10 flex items-center gap-8">
-              {navItems.map((item) => (
-                <Link
-                  key={item.path}
-                  to={item.path}
-                  className={`relative py-1 text-sm font-medium transition-colors duration-200 after:absolute after:left-0 after:-bottom-1 after:h-px after:w-full after:origin-left after:transition-transform after:duration-200 ${
-                    isActivePath(item.path)
-                      ? 'text-gray-950 after:scale-x-100 after:bg-gray-950'
-                      : 'text-gray-500 hover:text-gray-950 after:scale-x-0 hover:after:scale-x-100 after:bg-gray-300'
-                  }`}
-                >
-                  <span className="mr-1">{item.icon}</span>
-                  {item.label}
-                </Link>
-              ))}
-            </div>
-          </div>
+          <div className="hidden gap-7 md:flex">{links}</div>
 
-
-          <div className="md:hidden">
-            <button
-              onClick={toggleMobileMenu}
-              className="inline-flex items-center justify-center p-2 rounded-md text-gray-500 hover:text-gray-900 hover:bg-gray-50 transition-colors duration-200"
-              aria-expanded="false"
-            >
-              <span className="sr-only">Open main menu</span>
-
-              <svg
-                className={`${isMobileMenuOpen ? 'hidden' : 'block'} h-6 w-6`}
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                aria-hidden="true"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M4 6h16M4 12h16M4 18h16"
-                />
-              </svg>
-
-              <svg
-                className={`${isMobileMenuOpen ? 'block' : 'hidden'} h-6 w-6`}
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                aria-hidden="true"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M6 18L18 6M6 6l12 12"
-                />
-              </svg>
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => setIsOpen(!isOpen)}
+            aria-expanded={isOpen}
+            aria-label="Toggle menu"
+            className="-mr-2 p-2 text-gray-600 hover:text-gray-900 md:hidden"
+          >
+            <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden="true">
+              <path d={isOpen ? 'M6 18L18 6M6 6l12 12' : 'M4 6h16M4 12h16M4 18h16'} />
+            </svg>
+          </button>
         </div>
 
-        <div className={`md:hidden ${isMobileMenuOpen ? 'block' : 'hidden'}`}>
-          <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3 border-t border-gray-100">
-            {navItems.map((item) => (
-              <Link
-                key={item.path}
-                to={item.path}
-                onClick={closeMobileMenu}
-                className={`block px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200 ${
-                  isActivePath(item.path)
-                    ? 'text-gray-950 bg-gray-50'
-                    : 'text-gray-500 hover:text-gray-950 hover:bg-gray-50'
-                }`}
-              >
-                <span className="mr-2">{item.icon}</span>
-                {item.label}
-              </Link>
-            ))}
-          </div>
-        </div>
+        {isOpen && <div className="flex flex-col border-t border-gray-200 py-2 md:hidden">{links}</div>}
       </div>
     </nav>
   );

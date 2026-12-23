@@ -1,49 +1,30 @@
-import React from 'react';
-
-import theme from '../../config/theme';
-import { homeContent } from '../../data/home';
 import avatar from '../../assets/images/avatar.jpg';
+import theme from '../../config/theme';
+import profile from '../../data/profile';
+import { Link } from '../ui';
 
-const Bio = () => {
-  const { bio } = homeContent;
-  
-  return (
-    <section id="bio" className="py-10">
-      <div className="w-full">
-        <div className="md:flex md:items-center md:justify-center md:gap-12">
-          <div className="flex flex-col items-center justify-center md:w-2/5">
-            <img
-              src={avatar}
-              alt="Avatar"
-              className="h-40 w-40 rounded-full border border-gray-100 object-cover shadow-sm transition-transform duration-300 ease-in-out hover:scale-105 md:h-52 md:w-52 lg:h-56 lg:w-56"
-            />
-
-            <div className="mt-4 flex items-center justify-center gap-2.5">
-              {bio.socials.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  className={`${item.iconClass} inline-flex h-9 w-9 items-center justify-center rounded-full border border-gray-100 text-lg text-gray-600 transition-colors duration-200 hover:border-blue-100 hover:bg-blue-50 hover:text-blue-800`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={item.label}
-                >
-                  <span className="sr-only">{item.label}</span>
-                </a>
-              ))}
-            </div>
-          </div>
-
-          <div className="mt-6 md:mt-0 md:w-3/5 md:self-center">
-            <h2 className={`${theme.text.sectionTitle} mb-4`}>{bio.name}</h2>
-            <p className={`text-base leading-8 ${theme.text.body}`}>
-              {bio.text}
-            </p>
-          </div>
-        </div>
+const Bio = () => (
+  <section className="flex flex-col gap-8 md:flex-row md:gap-12">
+    <div className="flex shrink-0 flex-col items-center">
+      <img
+        src={avatar}
+        alt={profile.name}
+        className="h-40 w-40 rounded-full border border-gray-200 object-cover md:h-44 md:w-44"
+      />
+      <div className="mt-5 flex gap-5 text-lg">
+        {profile.socials.map(({ label, href, icon }) => (
+          <Link key={label} link={href} aria-label={label} title={label} className="text-gray-500 transition-colors hover:text-gray-900">
+            <i className={icon} aria-hidden="true" />
+          </Link>
+        ))}
       </div>
-    </section>
-  );
-};
+    </div>
+
+    <div>
+      <h1 className={`mb-4 ${theme.pageTitle}`}>{profile.name}</h1>
+      <p className={theme.body}>{profile.bio}</p>
+    </div>
+  </section>
+);
 
 export default Bio;

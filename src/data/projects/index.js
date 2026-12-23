@@ -1,13 +1,21 @@
-import adaptiveCue2026 from './AdaptiveCue_2026/AdaptiveCue_2026';
-import cityGaze2026 from './CityGaze_2026/CityGaze_2026';
-import thingMoji2025 from './ThingMoji_2025/ThingMoji_2025';
-import debateGenAI2025 from './DebateGenAI_2025/DebateGenAI_2025';
+const context = require.context('./', true, /^\.\/(?!_)[^/]+\/index\.js$/);
 
-const projects = [
-  adaptiveCue2026,
-  cityGaze2026,
-  thingMoji2025,
-  debateGenAI2025,
-];
+const loadProject = (path) => {
+  const project = context(path).default;
+
+  return {
+    ...project,
+    id: path.split('/')[1],
+    year: project.date.slice(0, 4),
+    fullTitle: project.name ? `${project.name}: ${project.title}` : project.title,
+  };
+};
+
+const projects = context
+  .keys()
+  .map(loadProject)
+  .sort((a, b) => b.date.localeCompare(a.date));
+
+export const selectedProjects = projects.filter((project) => project.selected);
 
 export default projects;

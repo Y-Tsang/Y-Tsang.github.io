@@ -1,20 +1,11 @@
-import React from 'react';
 import theme from '../../config/theme';
-import { homeContent } from '../../data/home';
+import profile from '../../data/profile';
+import { Section } from '../ui';
 
-const Name = () => {
-  const { name } = homeContent;
-
-  return (
-    <section id="name" className="pb-16">
-      <div className="w-full">
-        <h2 className={`${theme.text.sectionTitle} mb-6`}>{name.title}</h2>
-        <div className="border-y border-gray-100 py-3">
-          <p className={`text-sm leading-7 ${theme.text.body}`}>{name.text}</p>
-        </div>
-      </div>
-    </section>
-  );
-};
+const Name = () => (
+  <Section title="My Name">
+    <p className={theme.body}>{profile.aboutName}</p>
+  </Section>
+);
 
 export default Name;

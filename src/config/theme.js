@@ -1,19 +1,10 @@
 const theme = {
-  layout: {
-    container: 'mx-auto w-full max-w-6xl px-4 sm:px-6 md:px-8',
-    page: 'mx-auto w-full max-w-6xl px-4 sm:px-6 md:px-8 flex-grow',
-  },
-  link: 'text-blue-800 hover:text-blue-900 hover:underline',
-  text: {
-    body: 'text-gray-700',
-    muted: 'text-gray-600',
-    subtle: 'text-gray-400',
-    heading: 'text-gray-900',
-    strong: 'text-gray-950',
-    sectionTitle: 'text-2xl font-semibold tracking-tight text-gray-900',
-    pageTitle: 'text-3xl font-semibold tracking-tight text-gray-900',
-    eyebrow: 'text-xs font-semibold uppercase tracking-[0.18em] text-gray-400',
-  },
+  container: 'mx-auto w-full max-w-4xl px-5 sm:px-8',
+  link: 'text-blue-800 underline-offset-2 hover:underline',
+  list: 'divide-y divide-gray-200 border-y border-gray-200',
+  pageTitle: 'text-3xl font-semibold tracking-tight text-gray-900',
+  sectionTitle: 'text-xl font-semibold tracking-tight text-gray-900',
+  body: 'text-sm leading-7 text-gray-700',
 };
 
 export default theme;

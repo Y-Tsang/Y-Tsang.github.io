@@ -1,36 +1,46 @@
-import React from 'react';
+import { Fragment } from 'react';
 import theme from '../../config/theme';
-import { homeContent } from '../../data/home';
-import Link from '../ui/Link';
+import service, { conferenceSites } from '../../data/service';
+import { Link, Section } from '../ui';
 
-const Service = () => {
-  const { service } = homeContent;
+const Year = ({ conference, value }) => {
+  const year = value.replace('*', '');
 
   return (
-    <section id="service">
-      <div className="w-full">
-        <h2 className={`${theme.text.sectionTitle} mb-6`}>{service.title}</h2>
-        <ul className="divide-y divide-gray-100 border-y border-gray-100">
-          {service.roles.map((role) => (
-            <li key={role.label} className="py-3 md:flex md:items-baseline md:gap-6">
-              <div className="mb-1 text-sm font-medium text-gray-900 md:mb-0 md:w-64">
-                {role.label}
-              </div>
-              <div className={`flex-1 text-sm leading-6 ${theme.text.body}`}>
-                {role.items.map((item, index) => (
-                  <React.Fragment key={item.link}>
-                    <Link link={item.link}>{item.label}</Link>
-                    {item.note && <span className="text-gray-500"> ({item.note})</span>}
-                    {index < role.items.length - 1 && <span className="text-gray-300"> / </span>}
-                  </React.Fragment>
-                ))}
-              </div>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
+    <>
+      <Link link={conferenceSites[conference](year)}>{year}</Link>
+      {value.slice(year.length)}
+    </>
   );
 };
+
+const Service = () => (
+  <Section title="Service">
+    <ul className={theme.list}>
+      {service.map(({ role, conferences, footnote }) => (
+        <li key={role} className="py-3 md:flex md:gap-6">
+          <div className="text-sm font-medium leading-7 text-gray-900 md:w-56 md:shrink-0">{role}</div>
+          <div className={theme.body}>
+            <ul>
+              {conferences.map(({ name, years, note }) => (
+                <li key={name}>
+                  {name}{' '}
+                  {years.map((year, index) => (
+                    <Fragment key={year}>
+                      {index > 0 && ', '}
+                      <Year conference={name} value={year} />
+                    </Fragment>
+                  ))}
+                  {note && ` (${note})`}
+                </li>
+              ))}
+            </ul>
+            {footnote && <p className="text-xs leading-6 text-gray-500">{footnote}</p>}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </Section>
+);
 
 export default Service;
